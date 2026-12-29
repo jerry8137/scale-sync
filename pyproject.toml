@@ -1,0 +1,29 @@
+[project]
+name = "scale-sync"
+version = "0.1.0"
+description = "Read a Xiaomi Bluetooth scale and sync weigh-ins to Google Health."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "bleak>=0.22",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+scale-sync = "scale_sync.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["scale_sync*"]
+
+[tool.setuptools.package-data]
+scale_sync = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

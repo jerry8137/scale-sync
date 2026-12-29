@@ -1,0 +1,32 @@
+# Copy to config.toml and edit. config.toml is gitignored.
+
+[service]
+# Leave empty to use this computer's local timezone.
+timezone = "Asia/Taipei"
+data_dir = "data"
+listen_host = "127.0.0.1"
+listen_port = 8787
+
+[scale]
+# Optional. Pin one scale. Leave empty to accept any supported Xiaomi scale in range.
+mac = ""
+# Required for S200 / S400 / S400 Pro. 32 hex characters. See the README.
+bindkey = ""
+# S400 user slot, 1-5. 0 accepts every slot.
+profile_id = 0
+
+[person]
+# Used only to estimate body fat from impedance. Weight still syncs without this.
+# sex is "male" or "female". age 0 means "not set".
+height_cm = 0
+age = 0
+sex = ""
+# Optional guest filter. 0 disables it. A reading outside the window is stored and not uploaded.
+min_weight_kg = 0
+max_weight_kg = 0
+
+[google]
+enabled = true
+client_secrets = "client_secret.json"
+token_path = "data/token.json"
+sync_body_fat = true
